@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore destinations | Travel Explorer</title>
+  <meta name="description" content="Search and filter travel destinations across India by name, region and category.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/destinations.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="explore">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Travel Explorer</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="explore.html" aria-current="page">Explore</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-intro" aria-labelledby="page-title">
+      <h1 id="page-title">Explore destinations</h1>
+      <p>Search by name, region or category, or pick a category to narrow the list.</p>
+    </section>
+
+    <section class="section" aria-labelledby="results-title">
+      <h2 class="visually-hidden" id="results-title">Destinations</h2>
+      <div class="toolbar">
+        <div class="search-field" role="search">
+          <label for="search">Search destinations</label>
+          <input id="search" type="search" placeholder="Try Jaipur, Kerala or beach" autocomplete="off">
+        </div>
+        <div class="filter-group" id="category-filters" role="group" aria-label="Filter by category"></div>
+      </div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <ul class="card-grid" id="destination-list"></ul>
+      <p class="empty-panel" id="no-results" hidden>No destinations found. Try a different search or category.</p>
+      <noscript>
+        <p>Turn on JavaScript to search and browse the destinations.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Travel Explorer</p>
+  </footer>
+</body>
+</html>

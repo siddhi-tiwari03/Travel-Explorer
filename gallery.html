@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Travel Explorer</title>
+  <meta name="description" content="Photos and travel videos from every destination on Travel Explorer.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/destinations.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="gallery">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Travel Explorer</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-intro" aria-labelledby="page-title">
+      <h1 id="page-title">Gallery</h1>
+      <p>Photos and travel videos from every destination on the site.</p>
+    </section>
+
+    <section class="section" aria-labelledby="photos-title">
+      <h2 id="photos-title">Photos</h2>
+      <p class="empty-panel" id="gallery-empty">Photos coming soon</p>
+    </section>
+
+    <section class="section section-alt" id="videos" aria-labelledby="videos-title">
+      <h2 id="videos-title">Travel videos</h2>
+      <p class="empty-panel" id="videos-empty">Travel videos coming soon</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Travel Explorer</p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <p class="lightbox-counter"></p>
+        <button class="lightbox-button" type="button" data-lightbox="close">Close</button>
+      </div>
+      <figure class="lightbox-figure">
+        <img class="lightbox-image" src="data:," alt="">
+        <figcaption class="lightbox-caption"></figcaption>
+      </figure>
+      <div class="lightbox-controls">
+        <button class="lightbox-button" type="button" data-lightbox="previous">Previous</button>
+        <button class="lightbox-button" type="button" data-lightbox="next">Next</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

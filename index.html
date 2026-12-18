@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Explorer</title>
+  <meta name="description" content="Browse places, watch travel videos, listen to audio guides and find them on the map.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/destinations.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Travel Explorer</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Discover your next destination</h1>
+      <p>Browse places, watch travel videos, listen to audio guides and find them on the map.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="explore.html">Start Exploring</a>
+        <a class="button button-secondary" href="gallery.html">View Gallery</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featured-title">
+      <div class="section-head">
+        <h2 id="featured-title">Featured destinations</h2>
+        <p>Three places to start with, from the Pink City to the Himalayas.</p>
+      </div>
+      <ul class="card-grid" id="featured-list"></ul>
+      <noscript>
+        <p>Turn on JavaScript to see the featured destinations, or <a href="explore.html">go to Explore</a>.</p>
+      </noscript>
+      <a class="button button-outline" href="explore.html">See all destinations</a>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="features-title">
+      <div class="section-head">
+        <h2 id="features-title">What you can do here</h2>
+        <p>Every destination comes with an overview, photos, a video guide, an audio guide and a map.</p>
+      </div>
+      <ul class="feature-list">
+        <li>
+          <a class="feature" href="explore.html">
+            <h3>Explore places</h3>
+            <p>Search destinations by name or region and filter them by category.</p>
+          </a>
+        </li>
+        <li>
+          <a class="feature" href="gallery.html#videos">
+            <h3>Watch video guides</h3>
+            <p>See travel videos in the gallery and a video guide on each destination page.</p>
+          </a>
+        </li>
+        <li>
+          <a class="feature" href="explore.html">
+            <h3>Listen to audio guides</h3>
+            <p>Open any destination and play its audio guide while you read.</p>
+          </a>
+        </li>
+        <li>
+          <a class="feature" href="explore.html">
+            <h3>See it on the map</h3>
+            <p>Each destination page has a map you can zoom and move around.</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Travel Explorer</p>
+  </footer>
+</body>
+</html>

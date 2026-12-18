@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destination | Travel Explorer</title>
+  <meta name="description" content="Overview, photos, video guide, audio guide and map for a travel destination.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/destinations.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="destination">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Travel Explorer</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div id="destination-missing" hidden>
+      <section class="page-intro" aria-labelledby="missing-title">
+        <h1 id="missing-title">Destination not found</h1>
+        <p>We could not find that destination. It may have been renamed, or the link may be incomplete.</p>
+        <a class="button button-primary" href="explore.html">Back to Explore</a>
+      </section>
+    </div>
+
+    <noscript>
+      <section class="section">
+        <p>Turn on JavaScript to see this destination, or <a href="explore.html">go back to Explore</a>.</p>
+      </section>
+    </noscript>
+
+    <article id="destination" aria-labelledby="dest-name" hidden>
+      <header class="page-intro">
+        <h1 id="dest-name"></h1>
+        <p id="dest-tagline"></p>
+        <dl class="dest-facts">
+          <div>
+            <dt>Region</dt>
+            <dd id="dest-region"></dd>
+          </div>
+          <div>
+            <dt>Category</dt>
+            <dd id="dest-category"></dd>
+          </div>
+          <div>
+            <dt>Best time to visit</dt>
+            <dd id="dest-best-time"></dd>
+          </div>
+        </dl>
+      </header>
+
+      <nav class="section-nav" aria-label="On this page">
+        <ul class="section-nav-list">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#photos">Photos</a></li>
+          <li><a href="#video">Video guide</a></li>
+          <li><a href="#audio">Audio guide</a></li>
+          <li><a href="#map">Map</a></li>
+        </ul>
+      </nav>
+
+      <section class="dest-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title">Overview</h2>
+        <p class="dest-description" id="dest-description"></p>
+      </section>
+
+      <section class="dest-section" id="photos" aria-labelledby="photos-title">
+        <h2 id="photos-title">Photos</h2>
+        <div id="dest-photos"></div>
+      </section>
+
+      <section class="dest-section" id="video" aria-labelledby="video-title">
+        <h2 id="video-title">Video guide</h2>
+        <div id="dest-video"></div>
+      </section>
+
+      <section class="dest-section" id="audio" aria-labelledby="audio-title">
+        <h2 id="audio-title">Audio guide</h2>
+        <div id="dest-audio"></div>
+      </section>
+
+      <section class="dest-section" id="map" aria-labelledby="map-title">
+        <h2 id="map-title">Map</h2>
+        <div id="dest-map"></div>
+      </section>
+
+      <nav class="pager" aria-label="More destinations">
+        <a class="pager-link" id="pager-previous" href="explore.html">
+          <span class="pager-label">Previous destination</span>
+          <span class="pager-name"></span>
+        </a>
+        <a class="pager-link" id="pager-next" href="explore.html">
+          <span class="pager-label">Next destination</span>
+          <span class="pager-name"></span>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Travel Explorer</p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <p class="lightbox-counter"></p>
+        <button class="lightbox-button" type="button" data-lightbox="close">Close</button>
+      </div>
+      <figure class="lightbox-figure">
+        <img class="lightbox-image" src="data:," alt="">
+        <figcaption class="lightbox-caption"></figcaption>
+      </figure>
+      <div class="lightbox-controls">
+        <button class="lightbox-button" type="button" data-lightbox="previous">Previous</button>
+        <button class="lightbox-button" type="button" data-lightbox="next">Next</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

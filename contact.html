@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Travel Explorer</title>
+  <meta name="description" content="Send a question or suggestion about a destination on Travel Explorer.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/destinations.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Travel Explorer</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-intro" aria-labelledby="page-title">
+      <h1 id="page-title">Contact</h1>
+      <p>Have a question about a destination or an idea for the site? Fill in the form below.</p>
+    </section>
+
+    <section class="section" aria-labelledby="form-title">
+      <div class="section-head">
+        <h2 id="form-title">Send a message</h2>
+        <p>All fields are required. This site has no backend, so the form checks your entries but does not send them anywhere.</p>
+      </div>
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="contact-name">Name</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
+          <p class="field-error" id="contact-name-error"></p>
+        </div>
+        <div class="field">
+          <label for="contact-email">Email</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error">
+          <p class="field-error" id="contact-email-error"></p>
+        </div>
+        <div class="field">
+          <label for="contact-destination">Destination</label>
+          <select id="contact-destination" name="destination" required aria-describedby="contact-destination-error">
+            <option value="">Select a destination</option>
+          </select>
+          <p class="field-error" id="contact-destination-error"></p>
+        </div>
+        <div class="field">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="6" required aria-describedby="contact-message-error"></textarea>
+          <p class="field-error" id="contact-message-error"></p>
+        </div>
+        <button class="button button-solid" type="submit">Submit</button>
+        <p class="form-success" id="form-success" role="status" tabindex="-1" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Travel Explorer</p>
+  </footer>
+</body>
+</html>

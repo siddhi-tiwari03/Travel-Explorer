@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Travel Explorer</title>
+  <meta name="description" content="What Travel Explorer is, what you can do on the site and how it is built.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/destinations.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Travel Explorer</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-intro" aria-labelledby="page-title">
+      <h1 id="page-title">About Travel Explorer</h1>
+      <p>A small website for getting to know travel destinations in India before you plan a trip.</p>
+    </section>
+
+    <section class="section" aria-label="About this project">
+      <div class="prose">
+        <h2>What this project is</h2>
+        <p>Travel Explorer is a front-end mini project. It brings together a short overview, photos, a video guide, an audio guide and a map for each destination, so you can get a feel for a place in one page.</p>
+
+        <h2>What you can do</h2>
+        <ul>
+          <li><a href="explore.html">Explore destinations</a> and narrow them down by searching or choosing a category.</li>
+          <li>Open a destination to read its overview, check the best time to visit and jump between its sections.</li>
+          <li>Browse photos in the <a href="gallery.html">gallery</a> and view them larger in a lightbox.</li>
+          <li>Watch video guides, listen to audio guides and find each place on an interactive map.</li>
+          <li>Use the <a href="contact.html">contact form</a> to try out a question or suggestion.</li>
+        </ul>
+
+        <h2>How it is built</h2>
+        <ul>
+          <li>HTML with semantic elements, native audio, video and dialog elements, and accessible forms.</li>
+          <li>CSS with custom properties, flexbox, grid and clamp() for a layout that works from small phones to wide screens.</li>
+          <li>Plain JavaScript with no frameworks, libraries or build step. All destination details live in a single data file.</li>
+          <li>Video guides use YouTube's privacy-enhanced embed, and maps use Google Maps embeds.</li>
+        </ul>
+
+        <h2>A note on the content</h2>
+        <p>The descriptions cover widely known facts about each place. Opening times, travel advice and local conditions change, so check official sources before you travel.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Travel Explorer</p>
+  </footer>
+</body>
+</html>
