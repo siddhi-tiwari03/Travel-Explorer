@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Destination | Travel Explorer</title>
-  <meta name="description" content="Overview, photos, video guide, audio guide and map for a travel destination.">
+  <meta name="description" content="Overview, photos, video guide and map for a travel destination.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/destinations.js" defer></script>
@@ -40,23 +40,27 @@
     </noscript>
 
     <article id="destination" aria-labelledby="dest-name" hidden>
-      <header class="page-intro">
-        <h1 id="dest-name"></h1>
-        <p id="dest-tagline"></p>
-        <dl class="dest-facts">
-          <div>
-            <dt>Region</dt>
-            <dd id="dest-region"></dd>
-          </div>
-          <div>
-            <dt>Category</dt>
-            <dd id="dest-category"></dd>
-          </div>
-          <div>
-            <dt>Best time to visit</dt>
-            <dd id="dest-best-time"></dd>
-          </div>
-        </dl>
+      <header class="dest-header">
+        <div class="dest-header-text">
+          <a class="back-link" id="back-link" href="explore.html">&larr; Back</a>
+          <h1 id="dest-name"></h1>
+          <p class="dest-tagline" id="dest-tagline"></p>
+          <dl class="dest-facts">
+            <div>
+              <dt>Region</dt>
+              <dd id="dest-region"></dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd id="dest-category"></dd>
+            </div>
+            <div>
+              <dt>Best time to visit</dt>
+              <dd id="dest-best-time"></dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="dest-cover" id="dest-cover"></figure>
       </header>
 
       <nav class="section-nav" aria-label="On this page">
@@ -64,7 +68,6 @@
           <li><a href="#overview">Overview</a></li>
           <li><a href="#photos">Photos</a></li>
           <li><a href="#video">Video guide</a></li>
-          <li><a href="#audio">Audio guide</a></li>
           <li><a href="#map">Map</a></li>
         </ul>
       </nav>
@@ -84,26 +87,10 @@
         <div id="dest-video"></div>
       </section>
 
-      <section class="dest-section" id="audio" aria-labelledby="audio-title">
-        <h2 id="audio-title">Audio guide</h2>
-        <div id="dest-audio"></div>
-      </section>
-
       <section class="dest-section" id="map" aria-labelledby="map-title">
         <h2 id="map-title">Map</h2>
         <div id="dest-map"></div>
       </section>
-
-      <nav class="pager" aria-label="More destinations">
-        <a class="pager-link" id="pager-previous" href="explore.html">
-          <span class="pager-label">Previous destination</span>
-          <span class="pager-name"></span>
-        </a>
-        <a class="pager-link" id="pager-next" href="explore.html">
-          <span class="pager-label">Next destination</span>
-          <span class="pager-name"></span>
-        </a>
-      </nav>
     </article>
   </main>
 

@@ -2,7 +2,6 @@
   "use strict";
 
   const CATEGORIES = ["Heritage", "Beach", "Mountains", "Nature", "Spiritual"];
-  const AUDIO_TYPES = { mp3: "audio/mpeg", ogg: "audio/ogg", wav: "audio/wav" };
   const VIDEO_TYPES = { mp4: "video/mp4", webm: "video/webm", ogv: "video/ogg", ogg: "video/ogg" };
   const YOUTUBE_ALLOW = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
 
@@ -102,7 +101,8 @@
       const entry = state.entries[state.index];
       image.src = entry.src;
       image.alt = entry.alt;
-      caption.textContent = entry.caption;
+      const credit = creditNodes(entry);
+      caption.replaceChildren(entry.caption, ...(credit.length ? ["  ·  Photo: "].concat(credit) : []));
       counter.textContent = `${state.index + 1} of ${total}`;
       previous.hidden = total < 2;
       next.hidden = total < 2;
@@ -172,8 +172,27 @@
       src: image.src,
       alt: image.alt || `${destination.name} photo`,
       caption: destination.name,
+      credit: image.credit || "",
+      license: image.license || "",
+      source: image.source || "",
       destinationId: destination.id
     }));
+  }
+
+  function licenseUrl(license) {
+    const match = /^CC (BY(?:-SA)?) ([\d.]+)$/.exec(license || "");
+    return match ? `https://creativecommons.org/licenses/${match[1].toLowerCase()}/${match[2]}/` : "";
+  }
+
+  function externalLink(href, text) {
+    return href ? createElement("a", { href, target: "_blank", rel: "noopener", text }) : text;
+  }
+
+  function creditNodes(entry) {
+    if (!entry.credit) {
+      return [];
+    }
+    return [externalLink(entry.source, entry.credit), ", ", externalLink(licenseUrl(entry.license), entry.license)];
   }
 
   function createFilterButton(label, value, pressed) {
@@ -201,9 +220,89 @@
     });
   }
 
+  function createFeaturedItem(destination) {
+    return createElement("div", { class: "featured-item" }, [
+      createElement("p", { class: "tag", text: destination.category }),
+      createElement("h3", { class: "featured-name", text: destination.name }),
+      createElement("p", { class: "featured-meta", text: `${destination.region}  ·  Best time: ${destination.bestTime}` }),
+      createElement("p", { class: "featured-description", text: destination.description }),
+      createElement("a", { class: "button button-solid", href: destinationUrl(destination), text: `Explore ${destination.name}` })
+    ]);
+  }
+
+  function createDeckCard(destination) {
+    const cover = destination.images[0];
+    const image = cover ? [createElement("img", { src: cover.src, alt: cover.alt || destination.name })] : [];
+    return createElement("figure", { class: "deck-card", "data-deck": "next" }, image);
+  }
+
+  function deckPosition(index, active) {
+    if (index > active) {
+      return "next";
+    }
+    const depth = active - index;
+    if (depth === 0) {
+      return "top";
+    }
+    return depth === 1 ? "back-1" : "back-2";
+  }
+
+  function showFeatured(featured, active) {
+    featured.items.forEach((item, index) => item.classList.toggle("is-active", index === active));
+    featured.cards.forEach((card, index) => card.setAttribute("data-deck", deckPosition(index, active)));
+    featured.steps.forEach((step, index) => step.setAttribute("aria-current", String(index === active)));
+  }
+
+  function featuredScrollRange(section) {
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    return { top, distance: Math.max(section.offsetHeight - window.innerHeight, 1) };
+  }
+
+  function activeFeaturedIndex(section, count) {
+    const range = featuredScrollRange(section);
+    const progress = Math.min(Math.max((window.scrollY - range.top) / range.distance, 0), 1);
+    return Math.min(count - 1, Math.floor(progress * count));
+  }
+
+  function scrollToFeatured(section, index, count) {
+    const range = featuredScrollRange(section);
+    window.scrollTo({ top: range.top + range.distance * (index + 0.5) / count });
+  }
+
   function initHome() {
-    const list = document.getElementById("featured-list");
-    list.replaceChildren(...destinations.slice(0, 3).map(createCard));
+    const section = document.getElementById("featured");
+    const picks = destinations.slice(0, 3);
+    const featured = {
+      items: picks.map(createFeaturedItem),
+      cards: picks.map(createDeckCard),
+      steps: picks.map((destination) => createElement("button", { type: "button", class: "featured-step", text: destination.name }))
+    };
+    const state = { active: -1, frame: 0 };
+
+    function update() {
+      state.frame = 0;
+      const next = activeFeaturedIndex(section, picks.length);
+      if (next !== state.active) {
+        state.active = next;
+        showFeatured(featured, next);
+      }
+    }
+
+    function schedule() {
+      if (!state.frame) {
+        state.frame = window.requestAnimationFrame(update);
+      }
+    }
+
+    document.getElementById("featured-copy").replaceChildren(...featured.items);
+    document.getElementById("featured-deck").replaceChildren(...featured.cards);
+    document.getElementById("featured-steps").replaceChildren(...featured.steps);
+    featured.steps.forEach((step, index) => {
+      step.addEventListener("click", () => scrollToFeatured(section, index, picks.length));
+    });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
   }
 
   function matchesDestination(destination, filter) {
@@ -226,7 +325,7 @@
     const list = document.getElementById("destination-list");
     const search = document.getElementById("search");
     const group = document.getElementById("category-filters");
-    const items = destinations.map((destination) => ({ destination, element: createCard(destination) }));
+    const items = destinations.map((destination) => ({ destination, element: createCard(destination, false) }));
     const buttons = ["All"].concat(CATEGORIES).map((category) => createFilterButton(category, category, category === "All"));
     const filter = { query: "", category: "All" };
 
@@ -279,7 +378,18 @@
       container.replaceChildren(createEmptyPanel("Video guide coming soon"));
       return;
     }
-    container.replaceChildren(createElement("iframe", {
+    container.replaceChildren(createYouTubeFrame(destination), createElement("p", { class: "video-link" }, [youtubeWatchLink(destination)]));
+  }
+
+  function youtubeWatchLink(destination) {
+    return externalLink(`https://www.youtube.com/watch?v=${encodeURIComponent(youtubeId(destination.youtubeId))}`, "Watch on YouTube");
+  }
+
+  function createYouTubeFrame(destination) {
+    if (window.location.protocol === "file:") {
+      return createEmptyPanel("This video plays when the site is opened through a local server such as Live Server.");
+    }
+    return createElement("iframe", {
       class: "video-frame",
       src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId(destination.youtubeId))}`,
       title: `${destination.name} video guide`,
@@ -287,21 +397,7 @@
       allowfullscreen: true,
       loading: "lazy",
       referrerpolicy: "strict-origin-when-cross-origin"
-    }));
-  }
-
-  function renderAudioGuide(container, destination) {
-    if (!destination.audio) {
-      container.replaceChildren(createEmptyPanel("Audio guide coming soon"));
-      return;
-    }
-    const source = createElement("source", { src: destination.audio, type: mediaType(destination.audio, AUDIO_TYPES) || false });
-    container.replaceChildren(createElement("audio", {
-      class: "audio-player",
-      controls: true,
-      preload: "metadata",
-      "aria-label": `${destination.name} audio guide`
-    }, [source, "Your browser does not support the audio element."]));
+    });
   }
 
   function renderMap(container, destination) {
@@ -315,16 +411,21 @@
     }));
   }
 
-  function setPagerLink(link, destination) {
-    link.href = destinationUrl(destination);
-    link.querySelector(".pager-name").textContent = destination.name;
+  function cameFromThisSite() {
+    if (!document.referrer || window.history.length < 2) {
+      return false;
+    }
+    return new URL(document.referrer).origin === window.location.origin;
   }
 
-  function renderPager(destination) {
-    const total = destinations.length;
-    const index = destinations.indexOf(destination);
-    setPagerLink(document.getElementById("pager-previous"), destinations[(index - 1 + total) % total]);
-    setPagerLink(document.getElementById("pager-next"), destinations[(index + 1) % total]);
+  function initBackLink() {
+    const link = document.getElementById("back-link");
+    link.addEventListener("click", (event) => {
+      if (cameFromThisSite()) {
+        event.preventDefault();
+        window.history.back();
+      }
+    });
   }
 
   function scrollToHash() {
@@ -349,11 +450,11 @@
     setText("dest-category", destination.category);
     setText("dest-best-time", destination.bestTime);
     setText("dest-description", destination.description);
+    renderCover(document.getElementById("dest-cover"), destination);
     renderPhotos(document.getElementById("dest-photos"), destination, lightbox);
     renderVideoGuide(document.getElementById("dest-video"), destination);
-    renderAudioGuide(document.getElementById("dest-audio"), destination);
     renderMap(document.getElementById("dest-map"), destination);
-    renderPager(destination);
+    initBackLink();
     document.getElementById("destination").hidden = false;
     scrollToHash();
   }
@@ -364,7 +465,18 @@
     });
   }
 
-  function renderGalleryPhotos(lightbox) {
+  function filterVideos(videos, value) {
+    if (!videos) {
+      return;
+    }
+    const visible = videos.items.filter((item) => value === "all" || item.destinationId === value);
+    videos.items.forEach((item) => {
+      item.element.hidden = !visible.includes(item);
+    });
+    videos.none.hidden = visible.length > 0;
+  }
+
+  function renderGalleryPhotos(lightbox, onFilter) {
     const panel = document.getElementById("gallery-empty");
     const entries = destinations.reduce((all, destination) => all.concat(photoEntries(destination)), []);
     if (entries.length === 0) {
@@ -375,61 +487,93 @@
     const buttons = [createFilterButton("All", "all", true)].concat(
       withImages.map((destination) => createFilterButton(destination.name, destination.id, false))
     );
-    const group = createElement("div", { class: "filter-group", role: "group", "aria-label": "Filter photos by destination" }, buttons);
-    onFilterClick(group, buttons, (value) => filterPhotos(grid.items, value));
+    const group = createElement("div", { class: "filter-group", role: "group", "aria-label": "Filter photos and videos by destination" }, buttons);
+    onFilterClick(group, buttons, (value) => {
+      filterPhotos(grid.items, value);
+      onFilter(value);
+    });
     panel.replaceWith(group, grid.list);
   }
 
-  function createVideoItem(destination) {
+  function createVideoItem(destination, media, caption) {
+    const element = createElement("li", {}, [
+      createElement("figure", { class: "video-item" }, [media, createElement("figcaption", {}, caption)])
+    ]);
+    return { destinationId: destination.id, element };
+  }
+
+  function createYouTubeItem(destination) {
+    return createVideoItem(destination, createYouTubeFrame(destination), [
+      createElement("a", { href: destinationUrl(destination), text: destination.name }),
+      "  ·  ",
+      youtubeWatchLink(destination)
+    ]);
+  }
+
+  function createLocalVideoItem(destination) {
     const source = createElement("source", { src: destination.video, type: mediaType(destination.video, VIDEO_TYPES) || false });
     const video = createElement("video", { controls: true, preload: "metadata" }, [
       source,
       "Your browser does not support the video element."
     ]);
-    const figure = createElement("figure", { class: "video-item" }, [
-      video,
-      createElement("figcaption", { text: destination.name })
-    ]);
-    return createElement("li", {}, [figure]);
+    return createVideoItem(destination, video, [destination.name]);
   }
 
   function renderGalleryVideos() {
     const panel = document.getElementById("videos-empty");
-    const withVideo = destinations.filter((destination) => destination.video);
-    if (withVideo.length === 0) {
-      return;
+    const items = destinations.filter((destination) => destination.youtubeId).map(createYouTubeItem)
+      .concat(destinations.filter((destination) => destination.video).map(createLocalVideoItem));
+    if (items.length === 0) {
+      return null;
     }
-    panel.replaceWith(createElement("ul", { class: "video-grid" }, withVideo.map(createVideoItem)));
+    const none = createEmptyPanel("There is no travel video for this destination yet.");
+    none.hidden = true;
+    panel.replaceWith(createElement("ul", { class: "video-grid" }, items.map((item) => item.element)), none);
+    return { items, none };
+  }
+
+  function renderCover(container, destination) {
+    const cover = destination.images[0];
+    container.replaceChildren(...(cover ? [createElement("img", { src: cover.src, alt: cover.alt || destination.name })] : []));
   }
 
   function initGallery(lightbox) {
-    renderGalleryPhotos(lightbox);
-    renderGalleryVideos();
+    const videos = renderGalleryVideos();
+    renderGalleryPhotos(lightbox, (value) => filterVideos(videos, value));
   }
+
+  const REQUIRED_MESSAGE = "This field is required.";
 
   function validateName(value) {
     if (!value) {
-      return "Enter your name.";
+      return REQUIRED_MESSAGE;
     }
     return value.length < 2 ? "Your name must be at least 2 characters." : "";
   }
 
   function validateEmail(value) {
     if (!value) {
-      return "Enter your email address.";
+      return REQUIRED_MESSAGE;
     }
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? "" : "Enter an email address in the format name@example.com.";
   }
 
   function validateDestination(value) {
-    return value ? "" : "Choose a destination, or select Not sure yet.";
+    return value ? "" : REQUIRED_MESSAGE;
   }
 
   function validateMessage(value) {
     if (!value) {
-      return "Enter a message.";
+      return REQUIRED_MESSAGE;
     }
     return value.length < 20 ? `Your message must be at least 20 characters. It is ${value.length} now.` : "";
+  }
+
+  function showFormStatus(status, text, state) {
+    status.textContent = text;
+    status.classList.toggle("is-error", state === "error");
+    status.classList.toggle("is-success", state === "success");
+    status.hidden = false;
   }
 
   function checkField(field) {
@@ -453,19 +597,18 @@
 
   function handleContactSubmit(event, form, fields) {
     event.preventDefault();
-    const success = document.getElementById("form-success");
+    const status = document.getElementById("form-status");
     const invalid = fields.filter((field) => !checkField(field));
     if (invalid.length > 0) {
-      success.hidden = true;
+      const missing = fields.some((field) => !field.input.value.trim());
+      showFormStatus(status, missing ? "All fields are required. Please fill in every field before submitting." : "Please correct the highlighted fields.", "error");
       invalid[0].input.focus();
       return;
     }
-    const name = fields[0].input.value.trim();
-    success.textContent = `Thank you, ${name}. Your message passed every check. This site has no backend, so nothing was sent.`;
-    success.hidden = false;
+    showFormStatus(status, "Thank you for contacting us.", "success");
     form.reset();
     fields.forEach(clearField);
-    success.focus();
+    status.focus();
   }
 
   function initContact() {
